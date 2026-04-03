@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lethes-observer"
+version = "0.1.0"
+description = "HTTP log receiver and visualizer for the lethes context management library"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.111",
+    "uvicorn[standard]>=0.29",
+]
+
+[tool.hatch.build.targets.wheel]
+include = ["server.py", "handler.py", "static/"]
